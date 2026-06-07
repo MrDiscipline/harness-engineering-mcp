@@ -8,7 +8,7 @@ import { registerMcpCommand } from "./commands/mcp.js";
 import { registerRouteCommand } from "./commands/route.js";
 import { registerUninstallCommand } from "./commands/uninstall.js";
 
-const VERSION = "0.3.0";
+const VERSION = "0.3.1";
 
 export async function runCli(argv: string[] = process.argv): Promise<void> {
   const program = new Command();
@@ -31,7 +31,7 @@ export async function runCli(argv: string[] = process.argv): Promise<void> {
   await program.parseAsync(argv);
 }
 
-if (process.argv[1] && /(?:^|[\\/])(?:cli\.js|index\.ts)$/.test(process.argv[1])) {
+if (process.argv[1] && /(?:^|[\\/])(?:cli\.js|index\.ts|harness|harness-engineering-mcp)$/.test(process.argv[1])) {
   runCli().catch((err: unknown) => {
     console.error(pc.red(`harness failed: ${err instanceof Error ? err.message : String(err)}`));
     process.exit(1);
